@@ -1,4 +1,4 @@
-package com.system.StudentData.Model;
+package com.system.StudentData.model;
 
 import jakarta.persistence.*;
 
@@ -6,10 +6,10 @@ import jakarta.persistence.*;
 public class Student_Login_Details {
 
     @Id
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String user_name;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String password;
 
     public String getUser_name() {

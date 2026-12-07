@@ -1,6 +1,6 @@
-package com.system.StudentData.Repository;
+package com.system.StudentData.repository;
 
-import com.system.StudentData.Model.Student_Profile;
+import com.system.StudentData.model.Student_Profile;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
