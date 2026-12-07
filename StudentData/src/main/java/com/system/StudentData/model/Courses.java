@@ -1,4 +1,4 @@
-package com.system.StudentData.Model;
+package com.system.StudentData.model;
 
 import jakarta.persistence.*;
 

@@ -1,4 +1,4 @@
-package com.system.StudentData.Model;
+package com.system.StudentData.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

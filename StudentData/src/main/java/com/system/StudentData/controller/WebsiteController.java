@@ -1,11 +1,13 @@
-package com.system.StudentData.Controller;
+package com.system.StudentData.controller;
 
 
-import com.system.StudentData.Model.Student;
-import com.system.StudentData.Repository.course_repo;
-import com.system.StudentData.Repository.student_login_details_repo;
-import com.system.StudentData.Repository.student_profile_repo;
-import com.system.StudentData.Repository.student_repo;
+import com.system.StudentData.model.Student;
+import com.system.StudentData.repository.course_repo;
+import com.system.StudentData.repository.student_login_details_repo;
+import com.system.StudentData.repository.student_profile_repo;
+import com.system.StudentData.repository.student_repo;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -44,6 +46,7 @@ public class WebsiteController {
     public String loginUser(
             @RequestParam String username,
             @RequestParam String password,
+            HttpServletRequest request,
             Model model){
 
         Student student = student_repo.findByUsernameAndPassword(username, password);
@@ -51,6 +54,14 @@ public class WebsiteController {
             model.addAttribute("error", "Invalid username or password");
             return "login";
         }
+
+        HttpSession oldSession = request.getSession(false);
+        if (oldSession != null) {
+            oldSession.invalidate();
+        }
+
+        HttpSession newSession = request.getSession(true);
+        newSession.setAttribute("loggedInUsername", student.getUsername());
 
         return "redirect:/dashboard";
     }
@@ -80,8 +91,28 @@ public class WebsiteController {
     }
 
     @GetMapping("/dashboard")
-    public String dashboard(Model model) {
+    public String dashboard(HttpSession session,
+                            Model model) {
+
+        String loggedInUsername = (String) session.getAttribute("loggedInUsername");
+        if(loggedInUsername == null){
+            return "redirect:/login";
+        }
+
+        Student studentObject = student_repo.findById(loggedInUsername).orElse(null);
+        if(studentObject == null){
+            session.invalidate();
+            return "redirect:/login";
+        }
+        model.addAttribute("studentObject", studentObject);
+
         return "dashboard";
+    }
+
+    @PostMapping("/logout")
+    public String logOut(HttpSession session) {
+        session.invalidate();
+        return "redirect:/login";
     }
 
 }
