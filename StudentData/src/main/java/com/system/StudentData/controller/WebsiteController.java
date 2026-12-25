@@ -3,8 +3,6 @@ package com.system.StudentData.controller;
 
 import com.system.StudentData.model.Student;
 import com.system.StudentData.repository.course_repo;
-import com.system.StudentData.repository.student_login_details_repo;
-import com.system.StudentData.repository.student_profile_repo;
 import com.system.StudentData.repository.student_repo;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -26,10 +24,6 @@ public class WebsiteController {
     }
 
     @Autowired
-    private student_login_details_repo student_login_details_repo;
-    @Autowired
-    private student_profile_repo student_profile_repo;
-    @Autowired
     private course_repo course_repo;
     @Autowired
     private student_repo student_repo;
@@ -44,8 +38,8 @@ public class WebsiteController {
 
     @PostMapping("/login")
     public String loginUser(
-            @RequestParam String username,
-            @RequestParam String password,
+            @RequestParam("username") String username,
+            @RequestParam("password") String password,
             HttpServletRequest request,
             Model model){
 
@@ -73,14 +67,15 @@ public class WebsiteController {
 
     @PostMapping("/register")
     public String registerStudent(
-            @RequestParam String name,
-            @RequestParam String student_id,
-            @RequestParam int age,
-            @RequestParam String username,
-            @RequestParam String password,
+            @RequestParam("name") String name,
+            @RequestParam("student_id") String student_id,
+            @RequestParam("username") String username,
+            @RequestParam("password") String password,
+            @RequestParam("email") String email,
+            @RequestParam("phone_number") String phone_number,
             Model model) {
 
-        Student student = new Student(name, student_id, age, username, password);
+        Student student = new Student(name, student_id, username, password, email, phone_number);
 
         if(student_repo.existsById(username)){
             model.addAttribute("error", "Student already exists");
@@ -99,12 +94,12 @@ public class WebsiteController {
             return "redirect:/login";
         }
 
-        Student studentObject = student_repo.findById(loggedInUsername).orElse(null);
-        if(studentObject == null){
+        Student student = student_repo.findById(loggedInUsername).orElse(null);
+        if(student == null){
             session.invalidate();
             return "redirect:/login";
         }
-        model.addAttribute("studentObject", studentObject);
+        model.addAttribute("student", student);
 
         return "dashboard";
     }
@@ -113,6 +108,39 @@ public class WebsiteController {
     public String logOut(HttpSession session) {
         session.invalidate();
         return "redirect:/login";
+    }
+
+    @PostMapping("/update-profile")
+    public String updateProfile(
+            @RequestParam("email") String email,
+            @RequestParam("phone_number") String phoneNumber,
+            HttpSession session) {
+
+        // Get the currently logged-in username
+        String username = (String) session.getAttribute("loggedInUsername");
+
+        // Make sure the user is logged in
+        if (username == null) {
+            return "redirect:/login";
+        }
+
+        // Retrieve the existing student
+        Student student = student_repo.findById(username).orElse(null);
+
+        if (student == null) {
+            session.invalidate();
+            return "redirect:/login";
+        }
+
+        // Update the existing student object
+        student.setEmail(email.trim());
+        student.setPhoneNumber(phoneNumber.trim());
+
+        // Save the updated student to the database
+        student_repo.save(student);
+
+        // Reload the dashboard
+        return "redirect:/dashboard";
     }
 
 }

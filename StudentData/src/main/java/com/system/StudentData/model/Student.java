@@ -14,21 +14,25 @@ public class Student {
     @Column(nullable=false, unique=true)
     private String student_id;
 
-    @Column(nullable=false)
-    private int age;
-
     @Id
     private String username;
 
-    @Column(nullable=false, unique=true)
+    @Column(nullable=false)
     private String password;
 
-    public Student(String name, String student_id, int age, String username, String password) {
+    @Column(nullable=false)
+    private String email;
+
+    @Column(nullable=false)
+    private String phone_number;
+
+    public Student(String name, String student_id, String username, String password, String email, String phone_number) {
         this.name = name;
         this.student_id = student_id;
-        this.age = age;
         this.username = username;
         this.password = password;
+        this.email = email;
+        this.phone_number = phone_number;
     }
 
     public Student() {
@@ -42,21 +46,14 @@ public class Student {
         this.name = name;
     }
 
-    public String getStudent_id() {
+    public String getStudentId() {
         return student_id;
     }
 
-    public void setStudent_id(String student_id) {
+    public void setStudentId(String student_id) {
         this.student_id = student_id;
     }
 
-    public int getAge() {
-        return age;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
 
     public String getUsername() {
         return username;
@@ -72,5 +69,21 @@ public class Student {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPhoneNumber() {
+        return phone_number;
+    }
+
+    public void setPhoneNumber(String phone_number) {
+        this.phone_number = phone_number;
     }
 }
