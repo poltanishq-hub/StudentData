@@ -1,0 +1,971 @@
+
+/* =========================================================
+   STUDENTDATA - DASHBOARD
+   Complete responsive stylesheet
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. DESIGN VARIABLES
+   --------------------------------------------------------- */
+
+:root {
+    --green-900: #173f32;
+    --green-800: #205442;
+    --green-700: #286b50;
+    --green-600: #347e5d;
+
+    --green-100: #e8f1eb;
+    --green-50: #f3f7f3;
+
+    --text-primary: #202c27;
+    --text-secondary: #65736b;
+    --text-muted: #89958e;
+
+    --border: #dfe7e1;
+    --background: #f5f7f5;
+    --surface: #ffffff;
+
+    --danger: #a33e3e;
+
+    --radius-small: 7px;
+    --radius-medium: 11px;
+    --radius-large: 15px;
+
+    --shadow-card: 0 3px 14px rgba(25, 55, 39, 0.045);
+}
+
+
+/* ---------------------------------------------------------
+   2. GLOBAL RESET
+   --------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    background: var(--background);
+    color: var(--text-primary);
+
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+p,
+span,
+h1,
+h2,
+h3,
+label {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+
+/* ---------------------------------------------------------
+   3. SIDEBAR
+   --------------------------------------------------------- */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 250px;
+    height: 100vh;
+    padding: 31px 19px 20px;
+
+    background: var(--green-900);
+    color: #ffffff;
+
+    box-shadow: 3px 0 18px rgba(20, 45, 31, 0.07);
+}
+
+.sidebar-header {
+    padding: 0 11px 34px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.brand-label {
+    margin: 0 0 9px;
+
+    color: #b7d0c0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 650;
+    letter-spacing: -0.5px;
+}
+
+.sidebar-subtitle {
+    margin: 4px 0 0;
+
+    color: #b7c9bd;
+    font-size: 12px;
+}
+
+
+/* Navigation */
+
+#tab {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin-top: 29px;
+}
+
+.nav-heading {
+    margin: 17px 10px 8px;
+
+    color: #a9c1b1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.nav-heading:first-child {
+    margin-top: 0;
+}
+
+#tab a {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+
+    border-radius: var(--radius-small);
+
+    color: #d8e5dc;
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+#tab a:hover,
+#tab a:focus-visible {
+    background: rgba(255, 255, 255, 0.11);
+    color: #ffffff;
+    outline: none;
+}
+
+
+/* Sidebar logout */
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 18px 10px 5px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-footer form {
+    width: 100%;
+}
+
+#log_out {
+    display: block;
+
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 10px;
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    background: transparent;
+    color: #e1ebe4;
+
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background-color 0.18s ease;
+}
+
+#log_out:hover {
+    background: rgba(255, 255, 255, 0.11);
+}
+
+
+/* ---------------------------------------------------------
+   4. MAIN CONTENT
+   --------------------------------------------------------- */
+
+.main-content {
+    width: calc(100% - 250px);
+    max-width: 1550px;
+    min-width: 0;
+    min-height: 100vh;
+
+    height: auto;
+
+    margin-left: 250px;
+    padding: 39px 48px 45px;
+}
+
+
+/* ---------------------------------------------------------
+   5. PAGE HEADER
+   --------------------------------------------------------- */
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    width: 100%;
+    margin-bottom: 27px;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+
+    color: var(--green-700);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.35px;
+}
+
+.page-header h1 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 27px;
+    font-weight: 650;
+    letter-spacing: -0.7px;
+    line-height: 1.3;
+}
+
+.page-description {
+    margin: 7px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* ---------------------------------------------------------
+   6. WELCOME PANEL
+   --------------------------------------------------------- */
+
+.welcome-panel {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    margin-bottom: 38px;
+    padding: 27px 31px;
+
+    border: 1px solid #d6e5d9;
+    border-left: 4px solid var(--green-700);
+    border-radius: var(--radius-medium);
+
+    background: var(--green-100);
+}
+
+.welcome-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.welcome-label {
+    margin: 0 0 8px;
+
+    color: var(--green-700);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.welcome-panel h2 {
+    margin: 0;
+
+    color: var(--green-900);
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.35px;
+}
+
+.welcome-panel p:last-child {
+    margin: 7px 0 0;
+
+    color: #52675a;
+    font-size: 13px;
+}
+
+
+/* ---------------------------------------------------------
+   7. DASHBOARD SECTIONS
+   --------------------------------------------------------- */
+
+#dashboard {
+    width: 100%;
+    min-width: 0;
+}
+
+#profile,
+#addCourses,
+#removeCourses,
+#updateCourses,
+#deleteCourses {
+    scroll-margin-top: 28px;
+}
+
+.dashboard-section {
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+
+    margin-bottom: 42px;
+}
+
+.section-heading {
+    width: 100%;
+    margin-bottom: 17px;
+}
+
+.section-label {
+    margin: 0 0 5px;
+
+    color: var(--green-700);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.section-heading h2 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.3px;
+}
+
+.section-heading > p:last-child {
+    margin: 5px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* ---------------------------------------------------------
+   8. CARDS
+   --------------------------------------------------------- */
+
+.surface-card {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+
+    margin-bottom: 17px;
+    padding: 23px 24px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+}
+
+.card-heading {
+    width: 100%;
+    margin-bottom: 19px;
+}
+
+.card-heading h3 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.card-heading p {
+    margin: 4px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* ---------------------------------------------------------
+   9. STUDENT PROFILE
+   --------------------------------------------------------- */
+
+.profile-card {
+    max-width: 850px;
+}
+
+.profile-data {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+
+    overflow: visible;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    background: #fbfcfb;
+}
+
+.profile-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 3px;
+
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+
+    padding: 13px 16px;
+
+    border-bottom: 1px solid #edf0ed;
+}
+
+.profile-row:last-child {
+    border-bottom: none;
+}
+
+.profile-label {
+    display: block;
+
+    width: 100%;
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.profile-value {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    height: auto;
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+
+    width: 100%;
+    margin-top: 19px;
+}
+
+
+/* ---------------------------------------------------------
+   10. FORMS
+   --------------------------------------------------------- */
+
+.form-card {
+    max-width: 1050px;
+}
+
+.form-grid {
+    display: grid;
+
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 20px;
+
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.form-group label {
+    color: #405047;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 43px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #d5dfd7;
+    border-radius: var(--radius-small);
+
+    outline: none;
+
+    background: #ffffff;
+    color: var(--text-primary);
+
+    font-size: 13px;
+
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #98a39b;
+    font-size: 12px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--green-600);
+    box-shadow: 0 0 0 3px rgba(52, 126, 93, 0.11);
+}
+
+select {
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 100px;
+    height: auto;
+    resize: vertical;
+}
+
+.form-action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   11. BUTTONS
+   --------------------------------------------------------- */
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+    max-width: 100%;
+
+    padding: 9px 17px;
+
+    border: 1px solid var(--green-800);
+    border-radius: var(--radius-small);
+
+    background: var(--green-800);
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: normal;
+
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+button:hover {
+    border-color: var(--green-900);
+    background: var(--green-900);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(52, 126, 93, 0.22);
+    outline-offset: 2px;
+}
+
+button.secondary-action {
+    border-color: #d5e4d9;
+
+    background: #edf4ef;
+    color: var(--green-900);
+}
+
+button.secondary-action:hover {
+    border-color: #c2d8c8;
+    background: #e1ede4;
+}
+
+
+/* ---------------------------------------------------------
+   12. COURSE SUMMARY
+   --------------------------------------------------------- */
+
+.summary-card {
+    max-width: 1050px;
+}
+
+.course-summary {
+    display: grid;
+
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+
+    padding: 4px 0;
+}
+
+.course-summary p {
+    width: 100%;
+    min-width: 0;
+
+    min-height: 39px;
+
+    margin: 0;
+    padding: 10px 0;
+
+    border-bottom: 1px solid #edf0ed;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.course-summary p:last-child,
+.course-summary p:nth-last-child(2):nth-child(odd) {
+    border-bottom: none;
+}
+
+
+/* ---------------------------------------------------------
+   13. UPDATE COURSE CARD
+   --------------------------------------------------------- */
+
+.update-card {
+    margin-top: 17px;
+}
+
+.form-intro {
+    margin: -5px 0 16px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------
+   14. FOOTER
+   --------------------------------------------------------- */
+
+.dashboard-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    width: 100%;
+    height: auto;
+
+    margin-top: 48px;
+    padding: 20px 0 5px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.dashboard-footer p {
+    margin: 0;
+}
+
+.dashboard-footer a {
+    color: var(--green-700);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.dashboard-footer a:hover {
+    color: var(--green-900);
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------
+   15. CONTENT-DRIVEN SIZING
+   --------------------------------------------------------- */
+
+.surface-card,
+.profile-card,
+.profile-data,
+.profile-row,
+.form-card,
+.summary-card,
+.course-summary,
+.welcome-panel,
+.dashboard-section {
+    height: auto;
+    min-height: 0;
+}
+
+.surface-card,
+.profile-data,
+.profile-row,
+.profile-value,
+.form-card,
+.summary-card,
+.course-summary,
+.welcome-panel {
+    overflow-wrap: anywhere;
+}
+
+.main-content *,
+.surface-card *,
+.welcome-panel *,
+.dashboard-section * {
+    max-width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   16. TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 1050px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+        padding: 34px 29px 40px;
+    }
+
+    .surface-card {
+        padding: 21px;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   17. MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 720px) {
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        padding: 21px 19px 16px;
+    }
+
+    .sidebar-header {
+        padding: 0 5px 17px;
+    }
+
+    #tab {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+
+        margin-top: 17px;
+    }
+
+    .nav-heading {
+        grid-column: 1 / -1;
+        margin: 10px 5px 4px;
+    }
+
+    #tab a {
+        min-height: 39px;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-footer {
+        margin-top: 13px;
+        padding: 10px 5px 0;
+    }
+
+    .main-content {
+        width: 100%;
+        min-height: 0;
+
+        margin-left: 0;
+        padding: 27px 20px 35px;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .welcome-panel {
+        margin-bottom: 31px;
+        padding: 22px;
+    }
+
+    .welcome-panel h2 {
+        font-size: 18px;
+    }
+
+    .dashboard-section {
+        margin-bottom: 34px;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .course-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .course-summary p {
+        border-bottom: 1px solid #edf0ed;
+    }
+
+    .course-summary p:last-child {
+        border-bottom: none;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   18. SMALL MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 390px) {
+
+    .main-content {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .sidebar {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    #tab {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-header h1 {
+        font-size: 21px;
+    }
+
+    .surface-card {
+        padding: 17px;
+    }
+
+    .welcome-panel {
+        padding: 19px;
+    }
+
+    .dashboard-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+}
