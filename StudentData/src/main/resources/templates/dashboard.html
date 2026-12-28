@@ -216,6 +216,14 @@
         <!-- ADD COURSES SECTION -->
         <section id="addCourses" class="dashboard-section">
 
+            <div th:if="${success}"
+                 class="success-message"
+                 th:text="${success}"></div>
+
+            <div th:if="${error}"
+                 class="error-message"
+                 th:text="${error}"></div>
+
             <div class="section-heading">
 
                 <p class="section-label">COURSE MANAGEMENT</p>
@@ -223,37 +231,46 @@
                 <h2>Add courses</h2>
 
                 <p>
-                    Select the course, academic term, and campus.
+                    Select a course, academic term, and campus to add it
+                    to your pending enrollments.
                 </p>
 
             </div>
 
 
-            <form id="addCourseForm">
+            <!-- ADD COURSE FORM -->
+            <div class="surface-card form-card">
 
-                <div class="surface-card form-card">
+                <div class="card-heading">
 
-                    <div class="card-heading">
+                    <h3>Course information</h3>
 
-                        <h3>Course information</h3>
+                    <p>Enter the details of the course you want to add.</p>
 
-                        <p>Enter the details of the course to add.</p>
+                </div>
 
-                    </div>
-
+                <form id="addCourseForm"
+                      th:action="@{/add-course}"
+                      method="post">
 
                     <div id="addCourseFormInput" class="form-grid">
 
                         <div class="form-group">
 
-                            <label for="add-course">Course</label>
+                            <label for="add-course">Course code</label>
 
                             <input
                                     id="add-course"
                                     type="text"
-                                    name="course"
-                                    placeholder="Enter course code"
+                                    name="courseCode"
+                                    placeholder="Enter course code or course name"
+                                    autocomplete="off"
                                     required>
+
+                            <div id="courseSuggestions"
+                                 class="course-suggestions"></div>
+
+                            <p id="courseSearchMessage" class="form-help"></p>
 
                         </div>
 
@@ -262,12 +279,21 @@
 
                             <label for="add-term">Academic term</label>
 
-                            <input
-                                    id="add-term"
-                                    list="term"
-                                    name="term_choice"
-                                    placeholder="Select academic term"
+                            <select id="add-term"
+                                    name="courseTerm"
                                     required>
+
+                                <option value="" disabled selected>
+                                    Select academic term
+                                </option>
+
+                                <option
+                                        th:each="term : ${T(com.system.StudentData.model.course_term).values()}"
+                                        th:value="${term.name()}"
+                                        th:text="${term.name()}">
+                                </option>
+
+                            </select>
 
                         </div>
 
@@ -276,12 +302,21 @@
 
                             <label for="add-campus">Campus</label>
 
-                            <input
-                                    id="add-campus"
-                                    list="campus"
-                                    name="campus_choice"
-                                    placeholder="Select campus"
+                            <select id="add-campus"
+                                    name="courseCampus"
                                     required>
+
+                                <option value="" disabled selected>
+                                    Select campus
+                                </option>
+
+                                <option
+                                        th:each="campusOption : ${T(com.system.StudentData.model.campus).values()}"
+                                        th:value="${campusOption.name()}"
+                                        th:text="${campusOption.name()}">
+                                </option>
+
+                            </select>
 
                         </div>
 
@@ -296,78 +331,279 @@
 
                     </div>
 
+                </form>
+
+            </div>
+
+
+            <!-- PENDING COURSE ADDITIONS -->
+            <div class="surface-card summary-card"
+                 id="addCourseFormInputTemp">
+
+                <div class="card-heading">
+
+                    <h3 id="added_courses_in_queue">
+                        Pending course additions
+                    </h3>
+
+                    <p>
+                        Review the courses you have selected before saving.
+                        These courses are not permanently enrolled yet.
+                    </p>
+
                 </div>
 
 
-                <div class="surface-card summary-card"
-                     id="addCourseFormInputTemp">
-
-                    <div class="card-heading">
-
-                        <h3 id="added_courses_in_queue">
-                            Pending course additions
-                        </h3>
-
-                        <p>
-                            Review the courses selected for addition.
-                        </p>
-
-                    </div>
-
+                <!-- Display pending courses -->
+                <div th:if="${pendingCourses != null and !pendingCourses.isEmpty()}">
 
                     <div class="course-summary">
 
-                        <p>Fall courses:</p>
-                        <p>Winter courses:</p>
-                        <p>Year-long courses:</p>
-                        <p>Total course credits:</p>
+                        <div th:each="course : ${pendingCourses}"
+                             class="pending-course-row">
+
+                            <div class="pending-course-details">
+
+                                <strong class="pending-course-code"
+                                        th:text="${course.course_code}">
+                                    CSC108
+                                </strong>
+
+                                <span class="pending-course-name"
+                                      th:text="${course.course_name}">
+                                    Introduction to Computer Programming
+                                </span>
+
+                                <span class="pending-course-meta"
+                                      th:text="${course.course_term + ' | ' + course.course_campus}">
+                                    FALL | ST_GEORGE
+                                </span>
+
+                            </div>
+
+                            <form th:action="@{/remove-course}"
+                                  method="post"
+                                  class="pending-course-remove-form">
+
+                                <input type="hidden"
+                                       name="courseId"
+                                       th:value="${course.courseId}">
+
+                                <button type="submit"
+                                        class="secondary-action">
+                                    Remove
+                                </button>
+
+                            </form>
+
+                        </div>
 
                     </div>
 
 
+                    <!-- SAVE PENDING COURSES -->
                     <div class="card-actions">
 
-                        <button type="submit"
-                                class="submit secondary-action"
-                                name="save_changes">
+                        <form th:action="@{/save-courses}"
+                              method="post">
 
-                            Save changes
+                            <button type="submit">
+                                Save changes
+                            </button>
 
-                        </button>
+                        </form>
 
                     </div>
 
                 </div>
 
 
-                <div class="surface-card summary-card"
-                     id="addCourseFormInputConfirmed">
+                <!-- Empty pending list -->
+                <div th:if="${pendingCourses == null or pendingCourses.isEmpty()}"
+                     class="course-summary">
 
-                    <div class="card-heading">
+                    <p>No pending courses.</p>
 
-                        <h3 id="saved_courses">Current courses</h3>
+                    <p>
+                        Add a course using the form above. It will appear here
+                        before being permanently saved.
+                    </p>
 
-                        <p>
-                            Overview of your currently saved courses.
+                </div>
+
+            </div>
+
+
+            <!-- CURRENTLY ENROLLED COURSES -->
+            <div class="surface-card summary-card"
+                 id="addCourseFormInputConfirmed">
+
+                <div class="card-heading">
+
+                    <h3 id="saved_courses">Current courses</h3>
+
+                    <p>
+                        Overview of your currently saved courses.
+                    </p>
+
+                </div>
+
+                <div class="course-summary">
+
+                    <!-- Fall Courses -->
+                    <div>
+                        <p class="profile-label">Fall courses:</p>
+
+                        <div th:if="${fallCourses != null and !fallCourses.isEmpty()}">
+
+                            <div th:each="course : ${fallCourses}"
+                                 class="profile-row">
+
+                                <p class="profile-label"
+                                   th:text="${course.course_code}">
+                                    CSC108
+                                </p>
+
+                                <span class="profile-value"
+                                      th:text="${course.course_name}">
+                                    Course name
+                                </span>
+
+                                <span class="profile-value"
+                                      th:text="${course.course_campus}">
+                                    ST_GEORGE
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <p th:if="${fallCourses == null or fallCourses.isEmpty()}">
+                            No Fall courses added.
                         </p>
-
                     </div>
 
 
-                    <div class="course-summary">
+                    <!-- Winter Courses -->
+                    <div>
+                        <p class="profile-label">Winter courses:</p>
 
-                        <p>Fall courses:</p>
-                        <p>Winter courses:</p>
-                        <p>Year-long courses:</p>
-                        <p>Total course credits:</p>
+                        <div th:if="${winterCourses != null and !winterCourses.isEmpty()}">
+
+                            <div th:each="course : ${winterCourses}"
+                                 class="profile-row">
+
+                                <p class="profile-label"
+                                   th:text="${course.course_code}">
+                                    CSC108
+                                </p>
+
+                                <span class="profile-value"
+                                      th:text="${course.course_name}">
+                                    Course name
+                                </span>
+
+                                <span class="profile-value"
+                                      th:text="${course.course_campus}">
+                                    ST_GEORGE
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <p th:if="${winterCourses == null or winterCourses.isEmpty()}">
+                            No Winter courses added.
+                        </p>
+                    </div>
+
+
+                    <!-- Year-long Courses -->
+                    <div>
+                        <p class="profile-label">Year-long courses:</p>
+
+                        <div th:if="${yearLongCourses != null and !yearLongCourses.isEmpty()}">
+
+                            <div th:each="course : ${yearLongCourses}"
+                                 class="profile-row">
+
+                                <p class="profile-label"
+                                   th:text="${course.course_code}">
+                                    CSC108
+                                </p>
+
+                                <span class="profile-value"
+                                      th:text="${course.course_name}">
+                                    Course name
+                                </span>
+
+                                <span class="profile-value"
+                                      th:text="${course.course_campus}">
+                                    ST_GEORGE
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <p th:if="${yearLongCourses == null or yearLongCourses.isEmpty()}">
+                            No year-long courses added.
+                        </p>
+                    </div>
+
+
+                    <!-- Summer Courses -->
+                    <div>
+                        <p class="profile-label">Summer courses:</p>
+
+                        <div th:if="${summerCourses != null and !summerCourses.isEmpty()}">
+
+                            <div th:each="course : ${summerCourses}"
+                                 class="profile-row">
+
+                                <p class="profile-label"
+                                   th:text="${course.course_code}">
+                                    CSC108
+                                </p>
+
+                                <span class="profile-value"
+                                      th:text="${course.course_name}">
+                                    Course name
+                                </span>
+
+                                <span class="profile-value"
+                                      th:text="${course.course_campus}">
+                                    ST_GEORGE
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <p th:if="${summerCourses == null or summerCourses.isEmpty()}">
+                            No Summer courses added.
+                        </p>
+                    </div>
+
+
+                    <!-- Total Courses -->
+                    <div class="profile-row">
+
+                        <p class="profile-label">Total enrolled courses:</p>
+
+                        <span class="profile-value"
+                              th:text="${totalCourses}">
+                            0
+                        </span>
 
                     </div>
 
                 </div>
 
-            </form>
+            </div>
 
         </section>
+
 
 
 
@@ -835,6 +1071,9 @@
     </footer>
 
 </main>
+
 <script th:src="@{/js/profile_update.js}"></script>
+<script th:src="@{/js/add_course.js}"></script>
+
 </body>
 </html>

@@ -2,41 +2,54 @@ package com.system.StudentData.model;
 
 import jakarta.persistence.*;
 
-enum term{
-    FALL,
-    WINTER,
-    YEAR_LONG,
-    SUMMER
-}
-
-enum campus{
-    ST_GEORGE,
-    MISSISSAUGA,
-    SCARBOROUGH
-}
-
-
 @Entity
+@Table(
+        name = "courses",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_course_offering",
+                        columnNames = {
+                                "course_code",
+                                "course_term",
+                                "course_campus"
+                        }
+                )
+        }
+)
 public class Courses {
 
     @Id
-    @Column(nullable=false)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "course_id")
+    private Long courseId;
+
+    @Column(name = "course_code", nullable = false)
     private String course_code;
 
-    @Column(nullable=false)
+    @Column(name = "course_name", nullable = false)
     private String course_name;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable=false)
-    private term course_term;
+    @Column(name = "course_term", nullable = false)
+    private course_term course_term;
 
-    @Column(nullable=false)
+    @Column(name = "course_department", nullable = false)
     private String course_department;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable=false,  unique=true)
+    @Column(name = "course_campus", nullable = false)
     private campus course_campus;
 
+    public Courses() {
+    }
+
+    public Long getCourseId() {
+        return courseId;
+    }
+
+    public void setCourseId(Long courseId) {
+        this.courseId = courseId;
+    }
 
     public String getCourse_code() {
         return course_code;
@@ -54,11 +67,11 @@ public class Courses {
         this.course_name = course_name;
     }
 
-    public term getCourse_term() {
+    public course_term getCourse_term() {
         return course_term;
     }
 
-    public void setCourse_term(term course_term) {
+    public void setCourse_term(course_term course_term) {
         this.course_term = course_term;
     }
 
