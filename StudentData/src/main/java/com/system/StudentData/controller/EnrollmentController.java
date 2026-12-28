@@ -1,3 +1,4 @@
+
 package com.system.StudentData.controller;
 
 import com.system.StudentData.model.*;
@@ -26,7 +27,10 @@ public class EnrollmentController {
     private student_repo studentRepository;
 
 
-    // Return course suggestions for the autocomplete.
+    // -----------------------------------------------------
+    // ADD COURSES: AUTOCOMPLETE
+    // -----------------------------------------------------
+
     @GetMapping("/course-suggestions")
     @ResponseBody
     public List<Map<String, String>> courseSuggestions(
@@ -37,11 +41,7 @@ public class EnrollmentController {
 
         String username = (String) session.getAttribute("loggedInUsername");
 
-        if (username == null) {
-            return Collections.emptyList();
-        }
-
-        if (search == null || search.trim().length() < 2) {
+        if (username == null || search == null || search.trim().length() < 2) {
             return Collections.emptyList();
         }
 
@@ -77,7 +77,10 @@ public class EnrollmentController {
     }
 
 
-    // Add a selected course to the pending session list.
+    // -----------------------------------------------------
+    // ADD COURSES: QUEUE
+    // -----------------------------------------------------
+
     @PostMapping("/add-course")
     public String addCourse(
             HttpSession session,
@@ -92,8 +95,6 @@ public class EnrollmentController {
             return "redirect:/login";
         }
 
-        String code = courseCode.trim().toUpperCase();
-
         course_term term;
         campus selectedCampus;
 
@@ -107,7 +108,8 @@ public class EnrollmentController {
             return "redirect:/dashboard";
         }
 
-        // Find the exact course offering selected by the student.
+        String code = courseCode.trim().toUpperCase();
+
         Courses course = courseRepository.findCourseOffering(
                 code,
                 term,
@@ -122,17 +124,15 @@ public class EnrollmentController {
         }
 
         List<Long> pendingCourseIds = getPendingCourses(session);
-
         Long courseId = course.getCourseId();
 
         if (pendingCourseIds.contains(courseId)) {
             redirectAttributes.addFlashAttribute(
-                    "error", "This course is already in your pending list."
+                    "error", "This course is already pending."
             );
             return "redirect:/dashboard";
         }
 
-        // Prevent adding a course offering that is already saved.
         List<Enrollment> existingEnrollments =
                 enrollmentRepository.findByStudent_Username(username);
 
@@ -156,16 +156,17 @@ public class EnrollmentController {
     }
 
 
-    // Remove a course from the pending session list.
+    // -----------------------------------------------------
+    // ADD COURSES: REMOVE FROM PENDING ADDITIONS
+    // -----------------------------------------------------
+
     @PostMapping("/remove-course")
     public String removeCourse(
             HttpSession session,
             @RequestParam Long courseId,
             RedirectAttributes redirectAttributes) {
 
-        String username = (String) session.getAttribute("loggedInUsername");
-
-        if (username == null) {
+        if (session.getAttribute("loggedInUsername") == null) {
             return "redirect:/login";
         }
 
@@ -175,11 +176,11 @@ public class EnrollmentController {
             session.setAttribute("pendingCourses", pendingCourseIds);
 
             redirectAttributes.addFlashAttribute(
-                    "success", "Course removed from your pending list."
+                    "success", "Course removed from your pending additions."
             );
         } else {
             redirectAttributes.addFlashAttribute(
-                    "error", "That course was not in your pending list."
+                    "error", "That course was not in your pending additions."
             );
         }
 
@@ -187,7 +188,10 @@ public class EnrollmentController {
     }
 
 
-    // Permanently save all pending courses.
+    // -----------------------------------------------------
+    // ADD COURSES: SAVE
+    // -----------------------------------------------------
+
     @PostMapping("/save-courses")
     @Transactional
     public String saveCourses(
@@ -204,7 +208,7 @@ public class EnrollmentController {
 
         if (pendingCourseIds.isEmpty()) {
             redirectAttributes.addFlashAttribute(
-                    "error", "You do not have any pending courses to save."
+                    "error", "There are no pending course additions."
             );
             return "redirect:/dashboard";
         }
@@ -222,38 +226,29 @@ public class EnrollmentController {
         Set<Long> existingCourseIds = new HashSet<>();
 
         for (Enrollment enrollment : existingEnrollments) {
-            existingCourseIds.add(
-                    enrollment.getCourse().getCourseId()
-            );
+            existingCourseIds.add(enrollment.getCourse().getCourseId());
         }
 
         List<Enrollment> enrollmentsToSave = new ArrayList<>();
 
-        // Validate every pending course before saving anything.
         for (Long courseId : pendingCourseIds) {
-
             Courses course = courseRepository.findById(courseId).orElse(null);
 
             if (course == null) {
                 redirectAttributes.addFlashAttribute(
                         "error",
-                        "A course in your pending list could not be found. "
-                                + "Your pending list has been kept."
+                        "A pending course could not be found. No courses were saved."
                 );
                 return "redirect:/dashboard";
             }
 
-            if (existingCourseIds.contains(courseId)) {
-                continue;
+            if (!existingCourseIds.contains(courseId)) {
+                enrollmentsToSave.add(new Enrollment(student, course));
+                existingCourseIds.add(courseId);
             }
-
-            enrollmentsToSave.add(new Enrollment(student, course));
-            existingCourseIds.add(courseId);
         }
 
         enrollmentRepository.saveAll(enrollmentsToSave);
-
-        // Clear the pending list only after saving succeeds.
         session.removeAttribute("pendingCourses");
 
         redirectAttributes.addFlashAttribute(
@@ -267,7 +262,225 @@ public class EnrollmentController {
     }
 
 
-    // Retrieve pending course IDs from the session.
+    // -----------------------------------------------------
+    // REMOVE COURSES: LOAD ENROLLED COURSES FOR A TERM
+    // -----------------------------------------------------
+
+    @GetMapping("/enrolled-course-options")
+    @ResponseBody
+    public List<Map<String, String>> enrolledCourseOptions(
+            HttpSession session,
+            @RequestParam String courseTerm) {
+
+        String username = (String) session.getAttribute("loggedInUsername");
+
+        if (username == null) {
+            return Collections.emptyList();
+        }
+
+        course_term selectedTerm;
+
+        try {
+            selectedTerm = course_term.valueOf(courseTerm);
+        } catch (IllegalArgumentException exception) {
+            return Collections.emptyList();
+        }
+
+        List<Enrollment> enrollments =
+                enrollmentRepository.findByStudent_Username(username);
+
+        List<Long> pendingRemovalIds = getPendingCourseRemovals(session);
+
+        List<Map<String, String>> options = new ArrayList<>();
+
+        for (Enrollment enrollment : enrollments) {
+
+            Courses course = enrollment.getCourse();
+
+            if (course.getCourse_term() != selectedTerm) {
+                continue;
+            }
+
+            // Do not show a course that is already pending removal.
+            if (pendingRemovalIds.contains(enrollment.getEnrollmentId())) {
+                continue;
+            }
+
+            Map<String, String> option = new HashMap<>();
+
+            option.put(
+                    "enrollmentId",
+                    enrollment.getEnrollmentId().toString()
+            );
+            option.put("courseCode", course.getCourse_code());
+            option.put("courseName", course.getCourse_name());
+            option.put("courseCampus", course.getCourse_campus().name());
+
+            options.add(option);
+        }
+
+        return options;
+    }
+
+
+    // -----------------------------------------------------
+    // REMOVE COURSES: QUEUE A REMOVAL
+    // -----------------------------------------------------
+
+    @PostMapping("/queue-course-removal")
+    public String queueCourseRemoval(
+            HttpSession session,
+            @RequestParam Long enrollmentId,
+            RedirectAttributes redirectAttributes) {
+
+        String username = (String) session.getAttribute("loggedInUsername");
+
+        if (username == null) {
+            return "redirect:/login";
+        }
+
+        Enrollment enrollment =
+                enrollmentRepository.findById(enrollmentId).orElse(null);
+
+        // Verify that the selected enrollment belongs to this student.
+        if (enrollment == null
+                || !username.equals(enrollment.getStudent().getUsername())) {
+
+            redirectAttributes.addFlashAttribute(
+                    "error", "The selected enrollment could not be found."
+            );
+            return "redirect:/dashboard";
+        }
+
+        List<Long> pendingRemovalIds = getPendingCourseRemovals(session);
+
+        if (pendingRemovalIds.contains(enrollmentId)) {
+            redirectAttributes.addFlashAttribute(
+                    "error", "This course is already pending removal."
+            );
+            return "redirect:/dashboard";
+        }
+
+        pendingRemovalIds.add(enrollmentId);
+        session.setAttribute("pendingCourseRemovals", pendingRemovalIds);
+
+        redirectAttributes.addFlashAttribute(
+                "success", "Course added to pending removals."
+        );
+
+        return "redirect:/dashboard";
+    }
+
+
+    // -----------------------------------------------------
+    // REMOVE COURSES: UNDO A PENDING REMOVAL
+    // -----------------------------------------------------
+
+    @PostMapping("/cancel-course-removal")
+    public String cancelCourseRemoval(
+            HttpSession session,
+            @RequestParam Long enrollmentId,
+            RedirectAttributes redirectAttributes) {
+
+        String username = (String) session.getAttribute("loggedInUsername");
+
+        if (username == null) {
+            return "redirect:/login";
+        }
+
+        Enrollment enrollment =
+                enrollmentRepository.findById(enrollmentId).orElse(null);
+
+        if (enrollment == null
+                || !username.equals(enrollment.getStudent().getUsername())) {
+
+            redirectAttributes.addFlashAttribute(
+                    "error", "The selected enrollment could not be verified."
+            );
+            return "redirect:/dashboard";
+        }
+
+        List<Long> pendingRemovalIds = getPendingCourseRemovals(session);
+
+        if (pendingRemovalIds.remove(enrollmentId)) {
+            session.setAttribute("pendingCourseRemovals", pendingRemovalIds);
+
+            redirectAttributes.addFlashAttribute(
+                    "success", "Course removal cancelled."
+            );
+        } else {
+            redirectAttributes.addFlashAttribute(
+                    "error", "This course was not pending removal."
+            );
+        }
+
+        return "redirect:/dashboard";
+    }
+
+
+    // -----------------------------------------------------
+    // REMOVE COURSES: CONFIRM AND DELETE
+    // -----------------------------------------------------
+
+    @PostMapping("/save-course-removals")
+    @Transactional
+    public String saveCourseRemovals(
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        String username = (String) session.getAttribute("loggedInUsername");
+
+        if (username == null) {
+            return "redirect:/login";
+        }
+
+        List<Long> pendingRemovalIds = getPendingCourseRemovals(session);
+
+        if (pendingRemovalIds.isEmpty()) {
+            redirectAttributes.addFlashAttribute(
+                    "error", "There are no pending course removals to confirm."
+            );
+            return "redirect:/dashboard";
+        }
+
+        List<Enrollment> enrollmentsToDelete = new ArrayList<>();
+
+        // Verify every enrollment before deleting any of them.
+        for (Long enrollmentId : pendingRemovalIds) {
+
+            Enrollment enrollment =
+                    enrollmentRepository.findById(enrollmentId).orElse(null);
+
+            if (enrollment == null
+                    || !username.equals(enrollment.getStudent().getUsername())) {
+
+                redirectAttributes.addFlashAttribute(
+                        "error",
+                        "A pending enrollment could not be verified. "
+                                + "No courses were removed."
+                );
+                return "redirect:/dashboard";
+            }
+
+            enrollmentsToDelete.add(enrollment);
+        }
+
+        enrollmentRepository.deleteAll(enrollmentsToDelete);
+
+        session.removeAttribute("pendingCourseRemovals");
+
+        redirectAttributes.addFlashAttribute(
+                "success", "Your selected course removals have been confirmed."
+        );
+
+        return "redirect:/dashboard";
+    }
+
+
+    // -----------------------------------------------------
+    // SESSION HELPERS
+    // -----------------------------------------------------
+
     @SuppressWarnings("unchecked")
     private List<Long> getPendingCourses(HttpSession session) {
 
@@ -280,5 +493,20 @@ public class EnrollmentController {
         }
 
         return pendingCourseIds;
+    }
+
+
+    @SuppressWarnings("unchecked")
+    private List<Long> getPendingCourseRemovals(HttpSession session) {
+
+        List<Long> pendingRemovalIds =
+                (List<Long>) session.getAttribute("pendingCourseRemovals");
+
+        if (pendingRemovalIds == null) {
+            pendingRemovalIds = new ArrayList<>();
+            session.setAttribute("pendingCourseRemovals", pendingRemovalIds);
+        }
+
+        return pendingRemovalIds;
     }
 }

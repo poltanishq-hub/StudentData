@@ -18,7 +18,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Controller
@@ -42,12 +44,10 @@ public class WebsiteController {
 
     public Student findByUsernameAndPassword(String username, String password) {
 
-        Student student_by_username =
-                student_repo.findById(username).orElse(null);
+        Student student = student_repo.findById(username).orElse(null);
 
-        if (student_by_username != null
-                && student_by_username.getPassword().equals(password)) {
-            return student_by_username;
+        if (student != null && student.getPassword().equals(password)) {
+            return student;
         }
 
         return null;
@@ -119,19 +119,16 @@ public class WebsiteController {
 
 
     @GetMapping("/dashboard")
-    public String dashboard(
-            HttpSession session,
-            Model model) {
+    public String dashboard(HttpSession session, Model model) {
 
-        String loggedInUsername =
+        String username =
                 (String) session.getAttribute("loggedInUsername");
 
-        if (loggedInUsername == null) {
+        if (username == null) {
             return "redirect:/login";
         }
 
-        Student student =
-                student_repo.findById(loggedInUsername).orElse(null);
+        Student student = student_repo.findById(username).orElse(null);
 
         if (student == null) {
             session.invalidate();
@@ -141,7 +138,7 @@ public class WebsiteController {
         model.addAttribute("student", student);
 
 
-        // Retrieve pending course IDs from the session.
+        // Pending course additions.
         @SuppressWarnings("unchecked")
         List<Long> pendingCourseIds =
                 (List<Long>) session.getAttribute("pendingCourses");
@@ -158,9 +155,9 @@ public class WebsiteController {
         model.addAttribute("pendingCourses", pendingCourseDetails);
 
 
-        // Retrieve permanently saved courses from the database.
+        // All permanently saved enrollments belonging to this student.
         List<Enrollment> currentEnrollments =
-                enrollmentRepository.findByStudent_Username(loggedInUsername);
+                enrollmentRepository.findByStudent_Username(username);
 
         List<Courses> currentCourses = currentEnrollments.stream()
                 .map(Enrollment::getCourse)
@@ -169,7 +166,44 @@ public class WebsiteController {
         model.addAttribute("currentCourses", currentCourses);
 
 
-        // Separate saved courses by academic term.
+        // Pending course removals are stored as enrollment IDs.
+        @SuppressWarnings("unchecked")
+        List<Long> pendingRemovalIds =
+                (List<Long>) session.getAttribute("pendingCourseRemovals");
+
+        if (pendingRemovalIds == null) {
+            pendingRemovalIds = new ArrayList<>();
+        }
+
+        Set<Long> pendingRemovalSet = new HashSet<>(pendingRemovalIds);
+
+
+        // Resolve pending IDs against this student's own enrollments.
+        List<Enrollment> pendingCourseRemovals = currentEnrollments.stream()
+                .filter(enrollment ->
+                        pendingRemovalSet.contains(enrollment.getEnrollmentId()))
+                .collect(Collectors.toList());
+
+        model.addAttribute(
+                "pendingCourseRemovals",
+                pendingCourseRemovals
+        );
+
+
+        // Preview of the courses that will remain after confirmation.
+        List<Courses> coursesAfterPendingRemovals = currentEnrollments.stream()
+                .filter(enrollment ->
+                        !pendingRemovalSet.contains(enrollment.getEnrollmentId()))
+                .map(Enrollment::getCourse)
+                .collect(Collectors.toList());
+
+        model.addAttribute(
+                "coursesAfterPendingRemovals",
+                coursesAfterPendingRemovals
+        );
+
+
+        // Courses grouped by academic term.
         List<Courses> fallCourses = currentCourses.stream()
                 .filter(course -> course.getCourse_term() == course_term.FALL)
                 .collect(Collectors.toList());
@@ -217,8 +251,7 @@ public class WebsiteController {
             return "redirect:/login";
         }
 
-        Student student =
-                student_repo.findById(username).orElse(null);
+        Student student = student_repo.findById(username).orElse(null);
 
         if (student == null) {
             session.invalidate();
