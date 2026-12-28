@@ -4,11 +4,6 @@
    Complete responsive stylesheet
    ========================================================= */
 
-
-/* ---------------------------------------------------------
-   1. DESIGN VARIABLES
-   --------------------------------------------------------- */
-
 :root {
     --green-900: #173f32;
     --green-800: #205442;
@@ -27,6 +22,7 @@
     --surface: #ffffff;
 
     --danger: #a33e3e;
+    --danger-dark: #852d2d;
 
     --radius-small: 7px;
     --radius-medium: 11px;
@@ -37,7 +33,7 @@
 
 
 /* ---------------------------------------------------------
-   2. GLOBAL RESET
+   1. GLOBAL RESET
    --------------------------------------------------------- */
 
 *,
@@ -74,6 +70,11 @@ button {
     cursor: pointer;
 }
 
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
 a {
     color: inherit;
     text-decoration: none;
@@ -91,7 +92,7 @@ label {
 
 
 /* ---------------------------------------------------------
-   3. SIDEBAR
+   2. SIDEBAR
    --------------------------------------------------------- */
 
 .sidebar {
@@ -114,13 +115,11 @@ label {
 
 .sidebar-header {
     padding: 0 11px 34px;
-
     border-bottom: 1px solid rgba(255, 255, 255, 0.13);
 }
 
 .brand-label {
     margin: 0 0 9px;
-
     color: #b7d0c0;
     font-size: 10px;
     font-weight: 700;
@@ -129,7 +128,6 @@ label {
 
 .sidebar-header h2 {
     margin: 0;
-
     color: #ffffff;
     font-size: 23px;
     font-weight: 650;
@@ -138,25 +136,19 @@ label {
 
 .sidebar-subtitle {
     margin: 4px 0 0;
-
     color: #b7c9bd;
     font-size: 12px;
 }
-
-
-/* Navigation */
 
 #tab {
     display: flex;
     flex-direction: column;
     gap: 5px;
-
     margin-top: 29px;
 }
 
 .nav-heading {
     margin: 17px 10px 8px;
-
     color: #a9c1b1;
     font-size: 10px;
     font-weight: 700;
@@ -191,13 +183,9 @@ label {
     outline: none;
 }
 
-
-/* Sidebar logout */
-
 .sidebar-footer {
     margin-top: auto;
     padding: 18px 10px 5px;
-
     border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
@@ -207,7 +195,6 @@ label {
 
 #log_out {
     display: block;
-
     width: 100%;
     min-height: 40px;
     padding: 9px 10px;
@@ -221,10 +208,6 @@ label {
     font-size: 13px;
     font-weight: 500;
     text-align: left;
-
-    cursor: pointer;
-
-    transition: background-color 0.18s ease;
 }
 
 #log_out:hover {
@@ -233,7 +216,7 @@ label {
 
 
 /* ---------------------------------------------------------
-   4. MAIN CONTENT
+   3. MAIN CONTENT
    --------------------------------------------------------- */
 
 .main-content {
@@ -242,15 +225,13 @@ label {
     min-width: 0;
     min-height: 100vh;
 
-    height: auto;
-
     margin-left: 250px;
     padding: 39px 48px 45px;
 }
 
 
 /* ---------------------------------------------------------
-   5. PAGE HEADER
+   4. PAGE HEADER
    --------------------------------------------------------- */
 
 .page-header {
@@ -266,7 +247,6 @@ label {
 
 .eyebrow {
     margin: 0 0 6px;
-
     color: var(--green-700);
     font-size: 10px;
     font-weight: 700;
@@ -275,7 +255,6 @@ label {
 
 .page-header h1 {
     margin: 0;
-
     color: var(--text-primary);
     font-size: 27px;
     font-weight: 650;
@@ -285,21 +264,17 @@ label {
 
 .page-description {
     margin: 7px 0 0;
-
     color: var(--text-secondary);
     font-size: 13px;
 }
 
 
 /* ---------------------------------------------------------
-   6. WELCOME PANEL
+   5. WELCOME PANEL
    --------------------------------------------------------- */
 
 .welcome-panel {
     width: 100%;
-    height: auto;
-    min-height: 0;
-
     margin-bottom: 38px;
     padding: 27px 31px;
 
@@ -317,7 +292,6 @@ label {
 
 .welcome-label {
     margin: 0 0 8px;
-
     color: var(--green-700);
     font-size: 10px;
     font-weight: 700;
@@ -326,7 +300,6 @@ label {
 
 .welcome-panel h2 {
     margin: 0;
-
     color: var(--green-900);
     font-size: 21px;
     font-weight: 650;
@@ -335,14 +308,13 @@ label {
 
 .welcome-panel p:last-child {
     margin: 7px 0 0;
-
     color: #52675a;
     font-size: 13px;
 }
 
 
 /* ---------------------------------------------------------
-   7. DASHBOARD SECTIONS
+   6. DASHBOARD SECTIONS
    --------------------------------------------------------- */
 
 #dashboard {
@@ -361,10 +333,6 @@ label {
 .dashboard-section {
     width: 100%;
     min-width: 0;
-
-    height: auto;
-    min-height: 0;
-
     margin-bottom: 42px;
 }
 
@@ -375,7 +343,6 @@ label {
 
 .section-label {
     margin: 0 0 5px;
-
     color: var(--green-700);
     font-size: 10px;
     font-weight: 700;
@@ -384,7 +351,6 @@ label {
 
 .section-heading h2 {
     margin: 0;
-
     color: var(--text-primary);
     font-size: 20px;
     font-weight: 650;
@@ -393,14 +359,13 @@ label {
 
 .section-heading > p:last-child {
     margin: 5px 0 0;
-
     color: var(--text-secondary);
     font-size: 13px;
 }
 
 
 /* ---------------------------------------------------------
-   8. CARDS
+   7. CARDS
    --------------------------------------------------------- */
 
 .surface-card {
@@ -409,9 +374,6 @@ label {
     width: 100%;
     max-width: 100%;
     min-width: 0;
-
-    height: auto;
-    min-height: 0;
 
     margin-bottom: 17px;
     padding: 23px 24px;
@@ -430,7 +392,6 @@ label {
 
 .card-heading h3 {
     margin: 0;
-
     color: var(--text-primary);
     font-size: 15px;
     font-weight: 650;
@@ -438,30 +399,30 @@ label {
 
 .card-heading p {
     margin: 4px 0 0;
-
     color: var(--text-secondary);
     font-size: 12px;
 }
 
-
-/* ---------------------------------------------------------
-   9. STUDENT PROFILE
-   --------------------------------------------------------- */
-
 .profile-card {
     max-width: 850px;
 }
+
+.form-card,
+.summary-card {
+    max-width: 1050px;
+}
+
+
+/* ---------------------------------------------------------
+   8. PROFILE
+   --------------------------------------------------------- */
 
 .profile-data {
     display: flex;
     flex-direction: column;
 
     width: 100%;
-    max-width: 100%;
     min-width: 0;
-
-    height: auto;
-    min-height: 0;
 
     overflow: visible;
 
@@ -475,14 +436,10 @@ label {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-
     gap: 3px;
 
     width: 100%;
     min-width: 0;
-
-    height: auto;
-    min-height: 0;
 
     padding: 13px 16px;
 
@@ -495,7 +452,6 @@ label {
 
 .profile-label {
     display: block;
-
     width: 100%;
     margin: 0;
 
@@ -511,7 +467,6 @@ label {
     max-width: 100%;
     min-width: 0;
 
-    height: auto;
     margin: 0;
 
     color: var(--text-primary);
@@ -522,24 +477,16 @@ label {
     overflow-wrap: anywhere;
 }
 
-.card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 10px;
-
-    width: 100%;
-    margin-top: 19px;
+.profile-edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 20px;
 }
 
 
 /* ---------------------------------------------------------
-   10. FORMS
+   9. FORMS
    --------------------------------------------------------- */
-
-.form-card {
-    max-width: 1050px;
-}
 
 .form-grid {
     display: grid;
@@ -547,12 +494,10 @@ label {
     width: 100%;
     min-width: 0;
 
-    height: auto;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 17px 20px;
 
-    align-items: end;
+    align-items: start;
 }
 
 .form-group {
@@ -620,16 +565,108 @@ textarea {
 
 .form-action {
     display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    min-width: 0;
+}
+
+.form-action button {
+    white-space: nowrap;
+}
+
+.card-actions {
+    display: flex;
     flex-wrap: wrap;
-    align-items: end;
+    justify-content: flex-start;
     gap: 10px;
 
-    min-width: 0;
+    width: 100%;
+    margin-top: 19px;
+}
+
+.form-intro {
+    margin: -5px 0 16px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
 }
 
 
 /* ---------------------------------------------------------
-   11. BUTTONS
+   10. ADD COURSE FORM ALIGNMENT
+   Course code + Academic term: first row
+   Campus + Add button: second row
+   --------------------------------------------------------- */
+
+#addCourseFormInput {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "course term"
+        "campus action";
+
+    align-items: start;
+    gap: 17px 20px;
+
+    width: 100%;
+}
+
+#addCourseFormInput > .form-group:nth-child(1) {
+    grid-area: course;
+}
+
+#addCourseFormInput > .form-group:nth-child(2) {
+    grid-area: term;
+}
+
+#addCourseFormInput > .form-group:nth-child(3) {
+    grid-area: campus;
+}
+
+#addCourseFormInput > .form-action {
+    grid-area: action;
+    align-self: end;
+    padding-bottom: 1px;
+}
+
+
+/* ---------------------------------------------------------
+   11. REMOVE COURSE FORM ALIGNMENT
+   Academic term + Course: same row
+   Button: next row
+   --------------------------------------------------------- */
+
+#removeCourseFormInput {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "term course"
+        "action action";
+
+    align-items: start;
+    gap: 17px 20px;
+
+    width: 100%;
+}
+
+#removeCourseFormInput > .form-group:nth-child(1) {
+    grid-area: term;
+}
+
+#removeCourseFormInput > .form-group:nth-child(2) {
+    grid-area: course;
+}
+
+#removeCourseFormInput > .form-action {
+    grid-area: action;
+    align-self: start;
+}
+
+
+/* ---------------------------------------------------------
+   12. BUTTONS
    --------------------------------------------------------- */
 
 button {
@@ -656,7 +693,7 @@ button {
     transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
-button:hover {
+button:hover:not(:disabled) {
     border-color: var(--green-900);
     background: var(--green-900);
 }
@@ -668,32 +705,36 @@ button:focus-visible {
 
 button.secondary-action {
     border-color: #d5e4d9;
-
     background: #edf4ef;
     color: var(--green-900);
 }
 
-button.secondary-action:hover {
+button.secondary-action:hover:not(:disabled) {
     border-color: #c2d8c8;
     background: #e1ede4;
 }
 
+button.danger-action {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: #ffffff;
+}
+
+button.danger-action:hover:not(:disabled) {
+    border-color: var(--danger-dark);
+    background: var(--danger-dark);
+}
+
 
 /* ---------------------------------------------------------
-   12. COURSE SUMMARY
+   13. COURSE SUMMARY
    --------------------------------------------------------- */
-
-.summary-card {
-    max-width: 1050px;
-}
 
 .course-summary {
     display: grid;
 
     width: 100%;
     min-width: 0;
-
-    height: auto;
 
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 24px;
@@ -704,7 +745,6 @@ button.secondary-action:hover {
 .course-summary p {
     width: 100%;
     min-width: 0;
-
     min-height: 39px;
 
     margin: 0;
@@ -726,371 +766,16 @@ button.secondary-action:hover {
 
 
 /* ---------------------------------------------------------
-   13. UPDATE COURSE CARD
+   14. PENDING COURSE LISTS
    --------------------------------------------------------- */
 
-.update-card {
-    margin-top: 17px;
-}
-
-.form-intro {
-    margin: -5px 0 16px;
-
-    color: var(--text-secondary);
-    font-size: 12px;
-    font-weight: 600;
-}
-
-
-/* ---------------------------------------------------------
-   14. FOOTER
-   --------------------------------------------------------- */
-
-.dashboard-footer {
+.pending-course-list {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
+    flex-direction: column;
+    gap: 0;
 
     width: 100%;
-    height: auto;
-
-    margin-top: 48px;
-    padding: 20px 0 5px;
-
-    border-top: 1px solid var(--border);
-
-    color: var(--text-muted);
-    font-size: 11px;
 }
-
-.dashboard-footer p {
-    margin: 0;
-}
-
-.dashboard-footer a {
-    color: var(--green-700);
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.dashboard-footer a:hover {
-    color: var(--green-900);
-    text-decoration: underline;
-}
-
-
-/* ---------------------------------------------------------
-   15. CONTENT-DRIVEN SIZING
-   --------------------------------------------------------- */
-
-.surface-card,
-.profile-card,
-.profile-data,
-.profile-row,
-.form-card,
-.summary-card,
-.course-summary,
-.welcome-panel,
-.dashboard-section {
-    height: auto;
-    min-height: 0;
-}
-
-.surface-card,
-.profile-data,
-.profile-row,
-.profile-value,
-.form-card,
-.summary-card,
-.course-summary,
-.welcome-panel {
-    overflow-wrap: anywhere;
-}
-
-.main-content *,
-.surface-card *,
-.welcome-panel *,
-.dashboard-section * {
-    max-width: 100%;
-}
-
-
-/* ---------------------------------------------------------
-   16. TABLET
-   --------------------------------------------------------- */
-
-@media (max-width: 1050px) {
-
-    .sidebar {
-        width: 220px;
-    }
-
-    .main-content {
-        width: calc(100% - 220px);
-        margin-left: 220px;
-        padding: 34px 29px 40px;
-    }
-
-    .surface-card {
-        padding: 21px;
-    }
-
-}
-
-
-/* ---------------------------------------------------------
-   17. MOBILE
-   --------------------------------------------------------- */
-
-@media (max-width: 720px) {
-
-    .sidebar {
-        position: relative;
-
-        width: 100%;
-        height: auto;
-        min-height: 0;
-
-        padding: 21px 19px 16px;
-    }
-
-    .sidebar-header {
-        padding: 0 5px 17px;
-    }
-
-    #tab {
-        display: grid;
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-
-        margin-top: 17px;
-    }
-
-    .nav-heading {
-        grid-column: 1 / -1;
-        margin: 10px 5px 4px;
-    }
-
-    #tab a {
-        min-height: 39px;
-        padding: 9px 10px;
-        font-size: 12px;
-    }
-
-    .sidebar-footer {
-        margin-top: 13px;
-        padding: 10px 5px 0;
-    }
-
-    .main-content {
-        width: 100%;
-        min-height: 0;
-
-        margin-left: 0;
-        padding: 27px 20px 35px;
-    }
-
-    .page-header h1 {
-        font-size: 23px;
-    }
-
-    .welcome-panel {
-        margin-bottom: 31px;
-        padding: 22px;
-    }
-
-    .welcome-panel h2 {
-        font-size: 18px;
-    }
-
-    .dashboard-section {
-        margin-bottom: 34px;
-    }
-
-    .form-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 15px;
-    }
-
-    .course-summary {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .course-summary p {
-        border-bottom: 1px solid #edf0ed;
-    }
-
-    .course-summary p:last-child {
-        border-bottom: none;
-    }
-
-}
-
-
-/* ---------------------------------------------------------
-   18. SMALL MOBILE
-   --------------------------------------------------------- */
-
-@media (max-width: 390px) {
-
-    .main-content {
-        padding-right: 14px;
-        padding-left: 14px;
-    }
-
-    .sidebar {
-        padding-right: 14px;
-        padding-left: 14px;
-    }
-
-    #tab {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .page-header h1 {
-        font-size: 21px;
-    }
-
-    .surface-card {
-        padding: 17px;
-    }
-
-    .welcome-panel {
-        padding: 19px;
-    }
-
-}
-
-
-/* ---------------------------------------------------------
-   19. COURSE SUGGESTIONS
-   --------------------------------------------------------- */
-
-.course-suggestions {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 8px;
-    max-height: 240px;
-    overflow-y: auto;
-}
-
-.course-suggestion {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #dce3e8;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #1f2937;
-    text-align: left;
-    cursor: pointer;
-}
-
-.course-suggestion:hover {
-    background: #f0f5f2;
-    border-color: #438568;
-}
-
-.course-suggestion strong {
-    font-size: 14px;
-}
-
-.course-suggestion span {
-    font-size: 13px;
-    color: #64748b;
-}
-
-.form-help {
-    margin-top: 6px;
-    font-size: 13px;
-    color: #64748b;
-}
-
-.success-message {
-    padding: 12px;
-    margin-bottom: 16px;
-    border-radius: 8px;
-    background: #e8f5ec;
-    color: #216b3a;
-}
-
-.error-message {
-    padding: 12px;
-    margin-bottom: 16px;
-    border-radius: 8px;
-    background: #fdecec;
-    color: #a52a2a;
-}
-
-
-/* ---------------------------------------------------------
-   20. COURSE SUGGESTIONS - SEPARATE BUTTONS
-   --------------------------------------------------------- */
-
-.course-suggestions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 11px;
-    max-height: 260px;
-    overflow-y: auto;
-    padding: 2px;
-}
-
-.course-suggestion {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-
-    width: 100%;
-    min-height: 58px;
-    padding: 12px 15px;
-
-    border: 1.5px solid #c3d4c8;
-    border-radius: 9px;
-
-    background: #ffffff;
-    color: var(--text-primary);
-
-    text-align: left;
-    cursor: pointer;
-
-    transition:
-            background-color 0.18s ease,
-            border-color 0.18s ease,
-            box-shadow 0.18s ease;
-}
-
-.course-suggestion:hover {
-    background: #f0f6f1;
-    border-color: var(--green-700);
-    box-shadow: 0 2px 7px rgba(25, 55, 39, 0.08);
-}
-
-.course-suggestion strong {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--green-900);
-}
-
-.course-suggestion span {
-    margin-top: 3px;
-    font-size: 12px;
-    color: var(--text-secondary);
-}
-
-
-/* ---------------------------------------------------------
-   21. PENDING COURSES - COMPACT SINGLE ROW
-   --------------------------------------------------------- */
 
 .pending-course-row {
     display: flex;
@@ -1099,7 +784,15 @@ button.secondary-action:hover {
     justify-content: space-between;
 
     gap: 16px;
+    width: 100%;
+
     padding: 12px 16px;
+
+    border-bottom: 1px solid #edf0ed;
+}
+
+.pending-course-row:last-child {
+    border-bottom: none;
 }
 
 .pending-course-details {
@@ -1153,96 +846,310 @@ button.secondary-action:hover {
     white-space: nowrap;
 }
 
-
-/* ---------------------------------------------------------
-   22. ADD COURSE FORM - ALIGNMENT
-   --------------------------------------------------------- */
-
-/*
-   The Add Course form has four direct children:
-   1. Course code
-   2. Academic term
-   3. Campus
-   4. Add course button
-
-   Aligning items at the start ensures that the
-   Course code and Academic term fields begin at
-   the same vertical position.
-
-   The Course code field contains suggestion and help
-   elements underneath its input. These should not
-   push the Academic term dropdown downward.
-*/
-
-#addCourseFormInput {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1.4fr)
-        minmax(0, 1fr)
-        minmax(0, 1fr)
-        auto;
-
-    align-items: start;
-
-    gap: 17px 20px;
-    width: 100%;
+.empty-state {
+    padding: 12px 0;
+    color: var(--text-secondary);
+    font-size: 13px;
 }
 
-#addCourseFormInput > .form-group {
-    min-width: 0;
+
+/* ---------------------------------------------------------
+   15. COURSE SUGGESTIONS
+   --------------------------------------------------------- */
+
+.course-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    max-height: 260px;
+
+    margin-top: 11px;
+    padding: 2px;
+
+    overflow-y: auto;
+}
+
+.course-suggestion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 15px;
+
+    border: 1.5px solid #c3d4c8;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: var(--text-primary);
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+            background-color 0.18s ease,
+            border-color 0.18s ease,
+            box-shadow 0.18s ease;
+}
+
+.course-suggestion:hover {
+    background: #f0f6f1;
+    border-color: var(--green-700);
+    box-shadow: 0 2px 7px rgba(25, 55, 39, 0.08);
+}
+
+.course-suggestion strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-900);
+}
+
+.course-suggestion span {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.form-help {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+
+/* ---------------------------------------------------------
+   16. SUCCESS AND ERROR MESSAGES
+   --------------------------------------------------------- */
+
+.success-message {
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: #e8f5ec;
+    color: #216b3a;
+}
+
+.error-message {
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: #fdecec;
+    color: #a52a2a;
+}
+
+
+/* ---------------------------------------------------------
+   17. UPDATE COURSE CARD
+   --------------------------------------------------------- */
+
+.update-card {
+    margin-top: 17px;
+}
+
+
+/* ---------------------------------------------------------
+   18. FOOTER
+   --------------------------------------------------------- */
+
+.dashboard-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    width: 100%;
+
+    margin-top: 48px;
+    padding: 20px 0 5px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.dashboard-footer p {
     margin: 0;
 }
 
-#addCourseFormInput > .form-action {
-    align-self: start;
-    margin: 26px 0 0;
+.dashboard-footer a {
+    color: var(--green-700);
+    font-size: 11px;
+    font-weight: 600;
 }
 
-#addCourseFormInput > .form-action button {
-    white-space: nowrap;
+.dashboard-footer a:hover {
+    color: var(--green-900);
+    text-decoration: underline;
 }
 
 
 /* ---------------------------------------------------------
-   23. RESPONSIVE ADJUSTMENTS
+   19. CONTENT-DRIVEN SIZING
    --------------------------------------------------------- */
 
-@media (max-width: 1050px) and (min-width: 721px) {
+.surface-card,
+.profile-card,
+.profile-data,
+.profile-row,
+.form-card,
+.summary-card,
+.course-summary,
+.welcome-panel,
+.dashboard-section {
+    height: auto;
+    min-height: 0;
+}
 
-    /*
-       Use two columns on narrower tablet screens.
-       Course code and Academic term remain side by side.
-    */
+.surface-card,
+.profile-data,
+.profile-row,
+.profile-value,
+.form-card,
+.summary-card,
+.course-summary,
+.welcome-panel {
+    overflow-wrap: anywhere;
+}
 
-    #addCourseFormInput {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.main-content *,
+.surface-card *,
+.welcome-panel *,
+.dashboard-section * {
+    max-width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   20. TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 1050px) {
+
+    .sidebar {
+        width: 220px;
     }
 
-    #addCourseFormInput > .form-action {
-        margin-top: 0;
+    .main-content {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+        padding: 34px 29px 40px;
+    }
+
+    .surface-card {
+        padding: 21px;
     }
 
 }
 
 
+/* ---------------------------------------------------------
+   21. MOBILE
+   --------------------------------------------------------- */
+
 @media (max-width: 720px) {
 
-    /*
-       Stack Add Course fields on mobile.
-       This prevents cramped inputs and dropdowns.
-    */
+    .sidebar {
+        position: relative;
 
-    #addCourseFormInput {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        padding: 21px 19px 16px;
+    }
+
+    .sidebar-header {
+        padding: 0 5px 17px;
+    }
+
+    #tab {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 17px;
+    }
+
+    .nav-heading {
+        grid-column: 1 / -1;
+        margin: 10px 5px 4px;
+    }
+
+    #tab a {
+        min-height: 39px;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-footer {
+        margin-top: 13px;
+        padding: 10px 5px 0;
+    }
+
+    .main-content {
+        width: 100%;
+        min-height: 0;
+
+        margin-left: 0;
+        padding: 27px 20px 35px;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .welcome-panel {
+        margin-bottom: 31px;
+        padding: 22px;
+    }
+
+    .welcome-panel h2 {
+        font-size: 18px;
+    }
+
+    .dashboard-section {
+        margin-bottom: 34px;
+    }
+
+    .form-grid,
+    .profile-edit-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 15px;
     }
 
-    #addCourseFormInput > .form-action {
-        margin-top: 0;
+    #addCourseFormInput {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "course"
+            "term"
+            "campus"
+            "action";
     }
 
-    /* Pending course layout */
+    #removeCourseFormInput {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "term"
+            "course"
+            "action";
+    }
+
+    .course-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .course-summary p {
+        border-bottom: 1px solid #edf0ed;
+    }
+
+    .course-summary p:last-child {
+        border-bottom: none;
+    }
 
     .pending-course-row {
         align-items: flex-start;
@@ -1261,10 +1168,36 @@ button.secondary-action:hover {
 }
 
 
+/* ---------------------------------------------------------
+   22. SMALL MOBILE
+   --------------------------------------------------------- */
+
 @media (max-width: 390px) {
 
-    #addCourseFormInput {
+    .main-content {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .sidebar {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    #tab {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-header h1 {
+        font-size: 21px;
+    }
+
+    .surface-card {
+        padding: 17px;
+    }
+
+    .welcome-panel {
+        padding: 19px;
     }
 
     .pending-course-row {
@@ -1274,5 +1207,6 @@ button.secondary-action:hover {
     .pending-course-details {
         flex-basis: 100%;
     }
+
 
 }
