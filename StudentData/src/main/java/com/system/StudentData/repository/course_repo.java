@@ -1,3 +1,4 @@
+
 package com.system.StudentData.repository;
 
 import com.system.StudentData.model.Courses;
@@ -30,6 +31,7 @@ public interface course_repo extends JpaRepository<Courses, Long> {
             @Param("search") String search
     );
 
+
     @Query("""
             SELECT c FROM Courses c
             WHERE UPPER(c.course_code) = UPPER(:courseCode)
@@ -40,5 +42,16 @@ public interface course_repo extends JpaRepository<Courses, Long> {
             @Param("courseCode") String courseCode,
             @Param("courseTerm") course_term courseTerm,
             @Param("courseCampus") campus courseCampus
+    );
+
+
+    // Retrieve every existing offering of a particular course code.
+    @Query("""
+            SELECT c FROM Courses c
+            WHERE UPPER(c.course_code) = UPPER(:courseCode)
+            ORDER BY c.course_term, c.course_campus
+            """)
+    List<Courses> findOfferingsByCode(
+            @Param("courseCode") String courseCode
     );
 }
